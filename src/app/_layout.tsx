@@ -5,7 +5,7 @@ import { ConvexReactClient } from 'convex/react';
 import { ConvexAuthProvider } from '@convex-dev/auth/react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { ThemeToggleProvider } from '@/hooks/useModeToggle';
+import { ThemeToggleProvider, useModeToggle } from '@/hooks/useModeToggle';
 import { ThemeProvider } from '@/theme/theme-provider';
 import * as SecureStore from 'expo-secure-store';
 import 'react-native-reanimated';
@@ -28,7 +28,7 @@ export default function RootLayout() {
           <ThemeToggleProvider>
             <ThemeProvider>
               <Stack screenOptions={{ headerShown: false }} />
-              {/* <StatusBarHandler /> */}
+              <StatusBarHandler />
             </ThemeProvider>
           </ThemeToggleProvider>
         </ConvexAuthProvider>
@@ -36,3 +36,8 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+const StatusBarHandler = () => {
+  const { isDark } = useModeToggle();
+  return <StatusBar style={isDark ? 'light' : 'dark'} />;
+};
