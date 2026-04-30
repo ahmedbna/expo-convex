@@ -1,16 +1,38 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import React from 'react';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { ConvexReactClient } from 'convex/react';
+import { ConvexAuthProvider } from '@convex-dev/auth/react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { ThemeToggleProvider } from '@/hooks/useModeToggle';
+import { ThemeProvider } from '@/theme/theme-provider';
+import * as SecureStore from 'expo-secure-store';
+import 'react-native-reanimated';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+const secureStorage = {
+  getItem: SecureStore.getItemAsync,
+  setItem: SecureStore.setItemAsync,
+  removeItem: SecureStore.deleteItemAsync,
+};
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+const convex = new ConvexReactClient(process.env.EXPO_PUBLIC_CONVEX_URL!, {
+  unsavedChangesWarning: false,
+});
+
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <KeyboardProvider>
+        <ConvexAuthProvider client={convex} storage={secureStorage}>
+          <ThemeToggleProvider>
+            <ThemeProvider>
+              <Stack screenOptions={{ headerShown: false }} />
+              {/* <StatusBarHandler /> */}
+            </ThemeProvider>
+          </ThemeToggleProvider>
+        </ConvexAuthProvider>
+      </KeyboardProvider>
+    </GestureHandlerRootView>
   );
 }
