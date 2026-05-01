@@ -93,13 +93,13 @@ const RootNavigator = () => {
           </NativeTabs.Trigger>
 
           {/* <NativeTabs.Trigger
-        name='search'
-        role='search'
-        disableTransparentOnScrollEdge
-      >
-        <NativeTabs.Trigger.Icon sf='magnifyingglass' md='search' />
-        <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger> */}
+            name='search'
+            role='search'
+            disableTransparentOnScrollEdge
+          >
+            <NativeTabs.Trigger.Icon sf='magnifyingglass' md='search' />
+            <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger> */}
         </NativeTabs>
       </Authenticated>
     </>
